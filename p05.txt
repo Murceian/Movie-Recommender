@@ -1,0 +1,49 @@
+# Luvidicus - Movie reccomender
+
+Luvidicus is a Movie recommender that stores the results in a local postgre database. 
+
+This app solves the problem of not knowing what movies to watch when movie night rolls around. Everybody likes movies so anyone wouldn't mind an unbiased suggestion from this tool.
+
+For this tool, I went with a basic AI tool using a python script to make the model request, which is ollama by default.
+
+
+### Tests
+
+ 1. Test 1
+ - Input: genre='Action', mood='High-energy', culture='Any', favorite_movie='Mad Max: Fury Road', count=3
+ - Output:
+ You are a movie expert. Recommend exactly 3 movies for someone who:
+ - Favorite genre: Action
+ - Preferred film tone: High-energy
+ - A movie they loved: Mad Max: Fury Road
+ Format each recommendation like this:
+ 1.
+  **Title (Year)** - One sentence on why they'll love it.
+ Only list movies. No extra commentary before or after.
+ - Needs improvement? No bug. The output is clean and correctly omits the culture line when culture='Any'. If you want better recommendation quality, you could later tighten the prompt with rules like “avoid duplicates” or “mix popular and lesser-known picks.”
+ 2. Test 2
+ - Input: genre='Drama', mood='Emotional/Tearjerker', culture='European', favorite_movie='Past Lives', count=2
+ - Output:
+ You are a movie expert. Recommend exactly 2 movies for someone who:
+ - Favorite genre: Drama
+ - Preferred film tone: Emotional/Tearjerker
+ - Cultural origin preference: European
+ - A movie they loved: Past Lives
+ Format each recommendation like this:
+ 1.
+  **Title (Year)** - One sentence on why they'll love it.
+ Only list movies. No extra commentary before or after.
+ - Needs improvement? No bug. The output correctly includes the culture preference. Same optional improvement as above: you could add stronger guidance if you want more consistent recommendation style.
+
+
+## How it Works
+This project uses strict python and SQL code. after running "python script.py" from within the project directory, you are offered
+  1. Get recommendations
+  2. View history
+  3. Configure database
+
+The main sequence (1) prompts you for a genre, mood, culture, and your favorite movie. That request is passed to ollama which interprets your answer and responds with the number of recommendations you requested. If you have searxng, than you can have ollama search the internet and take the results into account.
+
+AI was used for everything besides building the database, but it did give guidelines on how to build the tables. I came up with the functionality and the idea, but a majority of the python was Copilot.
+
+Hardest part was getting my dependencies to work. I tried installing requests and psycopg2 multiple times, but they didn't work at first. Eventually I found that my interpreter was off.
